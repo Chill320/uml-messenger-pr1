@@ -1,0 +1,24 @@
+@startuml
+!include ../../_style.puml
+left to right direction
+ 
+actor "Пользователь" as user
+actor "Администратор\nгруппы" as adm
+actor "Push-сервис" as push <<system>>
+ 
+rectangle "Мессенджер" {
+  usecase "Отправить сообщение" as UC1
+  usecase "Узнать присутствие\nсобеседника" as UC2
+  usecase "Создать группу" as UC3
+  usecase "Управлять составом\nгруппы" as UC4
+  usecase "Доставить сообщение\nофлайн-получателю" as UC5
+}
+ 
+adm --|> user
+user -- UC1
+user -- UC2
+user -- UC3
+user -- UC5
+adm -- UC4
+UC5 -- push
+@enduml

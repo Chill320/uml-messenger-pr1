@@ -1,0 +1,58 @@
+@startuml
+!include ../../_style.puml
+left to right direction
+skinparam ranksep 50
+skinparam nodesep 13
+title Мессенджер: диаграмма вариантов использования
+ 
+actor "Пользователь" as user
+actor "Администратор\nгруппы" as adm
+adm --|> user
+ 
+rectangle "Мессенджер" {
+  usecase "ВИ-01\nЗарегистрироваться" as UC01
+  usecase "ВИ-02\nПодтвердить\nномер телефона" as UC02
+  usecase "ВИ-03\nВойти с нового\nустройства" as UC03
+  usecase UC04 as "ВИ-04
+  Отправить сообщение
+  --
+  точки расширения:
+  вложение
+  доставка получателю"
+  usecase "ВИ-05\nДоставить сообщение\nофлайн-получателю" as UC05
+  usecase "ВИ-06\nПрикрепить файл\nк сообщению" as UC06
+  usecase "ВИ-07\nПрочитать\nсообщения чата" as UC07
+  usecase "ВИ-08\nУзнать присутствие\nсобеседника" as UC08
+  usecase "ВИ-09\nНачать личный чат" as UC09
+  usecase "ВИ-10\nСоздать группу" as UC10
+  usecase "ВИ-11\nУправлять\nсоставом группы" as UC11
+  usecase "ВИ-12\nПокинуть группу" as UC12
+}
+ 
+actor "SMS-провайдер" as sms <<system>>
+actor "Push-сервис" as push <<system>>
+ 
+user -- UC01
+user -- UC03
+user -right- UC04
+user -- UC05
+user -- UC07
+user -- UC08
+user -- UC09
+user -- UC10
+user -- UC12
+adm -- UC11
+ 
+UC01 ..> UC02 : <<include>>
+UC03 ..> UC02 : <<include>>
+UC05 .up.> UC04 : <<extend>>
+UC06 .right.> UC04 : <<extend>>
+ 
+legend left
+  ВИ-05 → ВИ-04 [получатель не в сети]
+  ВИ-06 → ВИ-04 [есть вложение]
+endlegend
+
+UC02 -- sms
+UC05 -right- push
+@enduml

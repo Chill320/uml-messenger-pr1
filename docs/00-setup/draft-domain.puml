@@ -1,0 +1,24 @@
+@startuml
+!include ../../_style.puml
+ 
+class Пользователь {
+  + номерТелефона : String
+  + имя : String
+}
+class Чат {
+  + id : String
+  + создан : DateTime
+}
+class Сообщение {
+  + номер : long
+  + текст : String
+}
+class Доставка {
+  + статус : String
+  + доставлена : DateTime
+}
+ 
+Пользователь "0..*" -- "0..*" Чат
+Чат "1" *-- "0..*" Сообщение
+Сообщение "1" -- "0..*" Доставка
+@enduml
