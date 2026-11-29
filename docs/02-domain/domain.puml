@@ -89,6 +89,7 @@ package "messaging" {
     + текст : String
     + отправлено : DateTime
     --
+    {static} + создать(номер : long, clientId : String, текст : String) : Сообщение
     + статусДляАвтора() : String
   }
   class Вложение {
@@ -103,6 +104,7 @@ package "messaging" {
     + доставлена : DateTime [0..1]
     + прочитана : DateTime [0..1]
     --
+    {static} + создать(сообщение : Сообщение, участие : Участие) : Доставка
     + подтвердитьПолучение(момент : DateTime) : void
     + отметитьПрочитанной(момент : DateTime) : void
     + истечь() : void
