@@ -13,7 +13,3 @@ Rel(messenger, sms, "Заказывает отправку кода", "HTTPS")
 Rel(messenger, push, "Заказывает уведомление без текста", "HTTPS")
 SHOW_LEGEND()
 @enduml
-@startuml
-Alice -> Bob : контроль
-Alice >>>> ?????
-@enduml
