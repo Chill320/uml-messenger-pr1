@@ -1,0 +1,47 @@
+@startuml
+!include ../../_style.puml
+!pragma layout smetana
+title ВИ-04 «Отправить сообщение» — основной сценарий
+actor Отправитель as A
+boundary "Клиент отправителя" as C
+control "Сервер мессенджера" as S
+participant "ч : Чат" as H
+participant "с : Сообщение" as M
+participant "д : Доставка" as D
+participant "у : Устройство" as U
+
+A -> C : отправить(текст)
+activate C
+opt есть вложение
+  ref over C, S : ВИ-06 «Прикрепить файл» (до 50 МБ)
+end
+C -> S : отправить(чат, текст, clientId)
+activate S
+S -> S : проверить сессию и длину текста
+S -> H : можноПисать(участие)
+H --> S : да
+critical атомарное сохранение
+  S -> H : выдатьНомер()
+  H --> S : номер
+  create M
+  S -> M : создать(номер, clientId, текст)
+  loop для каждого разрешённого получателя
+    create D
+    S -> D : создать(сообщение, участие)
+  end
+end
+S --> C : принято(номер)
+deactivate S
+C --> A : «отправлено»
+deactivate C
+loop для каждого получателя в сети
+  S ->> U : сообщение(чат, номер, текст)
+  activate U
+  U -> U : сохранить один раз по (чат, номер)
+  U ->> S : подтверждение(чат, номер)
+  deactivate U
+  S -> D : подтвердитьПолучение(момент)
+  S -> M : статусДляАвтора()
+  S ->> C : обновить статус
+end
+@enduml
