@@ -1,6 +1,6 @@
 # Мессенджер — вариант 5
 
-[Архитектурная документация ПР3](docs/ARCHITECTURE.md) · [Аудит согласованности](docs/consistency-check.md) · [GitHub Actions](https://github.com/Chill320/uml-messenger-pr1/actions/workflows/diagrams.yml?query=branch%3Apractice-3)
+[Отчёт ПР3 в Word](submission/practice-3-report.docx) · [Архитектурная документация ПР3](docs/ARCHITECTURE.md) · [Аудит согласованности](docs/consistency-check.md) · [GitHub Actions](https://github.com/Chill320/uml-messenger-pr1/actions/workflows/diagrams.yml?query=branch%3Apractice-3)
 
 Мессенджер передаёт сообщения между зарегистрированными пользователями. Номер телефона подтверждается кодом из SMS. Один аккаунт можно использовать на нескольких устройствах. Доступны личные и групповые чаты, роли участников и статус присутствия. Сервер нумерует сообщения внутри чата и хранит доставку для каждого получателя. Для получателя вне сети доставка остаётся в очереди до 30 суток, а push-сервис получает запрос на уведомление без текста сообщения. После подключения клиент подтверждает получение, и отправитель видит статус доставки.
 
