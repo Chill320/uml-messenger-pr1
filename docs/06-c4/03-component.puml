@@ -1,0 +1,38 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_TOP_DOWN()
+title Мессенджер — компоненты Backend API
+Container(app, "Мобильный клиент", "Flutter / Dart", "Чаты, локальный кэш, повтор отправки и ACK")
+ContainerDb(db, "Основная БД", "PostgreSQL", "Доменные записи и задания push")
+ContainerDb(files, "Хранилище вложений", "S3-совместимое хранилище", "Байты файлов и части загрузок")
+System_Ext(sms, "SMS-провайдер", "Доставляет коды подтверждения")
+Container_Boundary(api, "Backend API") {
+  Component(edge, "REST и WebSocket", "Spring MVC / WebSocket", "Транспорт и проверка сессии")
+  Component(accounts, "Регистрация и присутствие", "Kotlin", "КодПодтверждения, Пользователь, Устройство")
+  Component(chats, "Управление чатами", "Kotlin", "Чат, ЛичныйЧат, Группа, Участие")
+  Component(messages, "Приём сообщений", "Kotlin", "Сообщение, Чат и ключ повтора")
+  Component(delivery, "Доставка и история", "Kotlin", "Доставка, ACK, выдача по активным участиям")
+  Component(attachments, "Обработка вложений", "Kotlin", "Вложение и загрузка частями")
+  Component(data, "Доступ к данным", "Spring JDBC", "Хранилища accounts, chats и messaging")
+}
+Rel(app, edge, "Запрашивает операции и подключается", "HTTPS/JSON, WSS")
+Rel(edge, app, "Отдаёт сообщения и статусы", "WSS")
+Rel(edge, accounts, "Подтверждает номер и проверяет сессию")
+Rel(edge, chats, "Ведёт чаты и состав")
+Rel(edge, messages, "Принимает отправку")
+Rel(edge, delivery, "Передаёт ACK, запрашивает историю")
+Rel(edge, attachments, "Принимает части файла")
+Rel(messages, chats, "Проверяет право отправки и состав")
+Rel(messages, delivery, "Передаёт ключи сохранённых доставок")
+Rel(chats, delivery, "Отменяет ожидание при выходе участника")
+Rel(delivery, edge, "Передаёт события активным сессиям")
+Rel(accounts, data, "Хранит аккаунты, устройства и коды")
+Rel(chats, data, "Хранит чаты и участия")
+Rel(messages, data, "Атомарно сохраняет сообщения, доставки и задания push")
+Rel(delivery, data, "Выбирает очередь и фиксирует ACK")
+Rel(attachments, data, "Хранит метаданные файлов")
+Rel(data, db, "Читает и пишет данные", "JDBC/TLS")
+Rel(accounts, sms, "Заказывает отправку кода", "HTTPS")
+Rel(attachments, files, "Пишет части и читает файл", "S3 API/HTTPS")
+SHOW_LEGEND()
+@enduml

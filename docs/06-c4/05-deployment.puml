@@ -1,0 +1,27 @@
+@startuml
+!include ../../_style.puml
+title Учебный профиль развёртывания мессенджера
+node "Телефон" as mobile {
+  artifact "Приложение Flutter" as app
+}
+node "Узел приложения" as host {
+  artifact "Backend API.jar" as api
+  artifact "PushWorker.jar" as worker
+}
+node "Узел базы данных" as dbhost {
+  database "PostgreSQL" as db
+}
+node "Узел объектов" as filehost {
+  storage "Хранилище S3" as files
+}
+cloud "Внешние провайдеры" {
+  node "SMS-провайдер" as sms
+  node "Push-сервис" as push
+}
+app --> api : HTTPS/WSS 443
+api --> db : PostgreSQL/TLS 5432
+worker --> db : PostgreSQL/TLS 5432
+api --> files : S3/HTTPS 443
+api --> sms : HTTPS 443
+worker --> push : HTTPS 443
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Dynamic>
+LAYOUT_LEFT_RIGHT()
+title ВИ-05 — доставка офлайн-получателю
+Container(app, "Мобильный клиент", "Flutter / Dart", "Экземпляр приложения получателя")
+Container(api, "Backend API", "Kotlin / Spring Boot")
+Container(worker, "Фоновый обработчик", "Kotlin / Spring Boot")
+ContainerDb(db, "Основная БД", "PostgreSQL")
+System_Ext(push, "Push-сервис", "Доставляет уведомления")
+RelIndex(1, api, db, "Фиксирует доставку и задание push вместе с сообщением", "JDBC/TLS")
+RelIndex(2, worker, db, "Забирает задание push", "JDBC/TLS")
+RelIndex(3, worker, push, "Запрашивает уведомление без текста", "HTTPS")
+RelIndex(4, app, api, "Подключается с действующей сессией", "WSS")
+RelIndex(5, api, db, "Выбирает ожидающие доставки по активным участиям", "JDBC/TLS")
+RelIndex(6, api, app, "Передаёт сообщения по номерам внутри чата", "WSS")
+RelIndex(7, app, api, "После локального сохранения отправляет ACK", "WSS")
+RelIndex(8, api, db, "Условно фиксирует первый ACK и исключает доставку из очереди", "JDBC/TLS")
+@enduml

@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_TOP_DOWN()
+title Мессенджер — C4 Context
+Person(user, "Пользователь", "Регистрируется, общается и смотрит статусы")
+Person(admin, "Администратор группы", "Управляет участниками и ролями")
+System(messenger, "Мессенджер", "Личные и групповые чаты, присутствие и офлайн-доставка")
+System_Ext(sms, "SMS-провайдер", "Доставляет коды подтверждения")
+System_Ext(push, "Push-сервис", "Уведомляет устройства о новых сообщениях")
+Rel(user, messenger, "Регистрируется, общается и читает статусы", "HTTPS/WSS")
+Rel(admin, messenger, "Управляет участниками и ролями", "HTTPS")
+Rel(messenger, sms, "Заказывает отправку кода", "HTTPS")
+Rel(messenger, push, "Заказывает уведомление без текста", "HTTPS")
+SHOW_LEGEND()
+@enduml
