@@ -1,0 +1,32 @@
+@startuml
+!include ../../_style.puml
+!pragma layout smetana
+title Жизненный цикл доставки одного сообщения
+hide empty description
+
+state "В очереди" as Queue {
+  state "Ожидает соединения" as Pending
+  state "Ожидает подтверждения" as AwaitAck
+  [*] --> Pending
+  Pending --> AwaitAck : подключение [участие активно]\n/ передать(чат, номер)
+  AwaitAck --> Pending : разрыв связи / оставить в очереди
+  AwaitAck : повторная передача / передать тот же номер
+}
+state "Доставлено" as Delivered
+state "Прочитано" as Read
+state "Истекло" as Expired
+state "Отменена" as Cancelled
+
+Queue : entry / запомнить срок доставки
+Queue : exit / убрать из очереди
+[*] --> Queue : сообщение сохранено [доставка разрешена]
+AwaitAck --> Delivered : ACK [номер совпадает]\n/ подтвердитьПолучение(момент)
+Queue --> Expired : after(30 суток) / истечь()
+Queue --> Cancelled : участие завершено / отменить()
+Delivered --> Read : чат открыт / отметитьПрочитанной(момент)
+Delivered : повторный ACK / игнорировать
+Read : повторный ACK или отметка чтения / игнорировать
+Read --> [*] : запись чтения завершена
+Expired --> [*] : статус истечения записан
+Cancelled --> [*] : статус отмены записан
+@enduml
