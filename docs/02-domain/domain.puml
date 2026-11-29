@@ -2,8 +2,9 @@
 !include ../../_style.puml
 title Мессенджер: модель предметной области
 hide circle
+left to right direction
 skinparam classAttributeIconSize 0
-skinparam linetype polyline
+
  
 package "accounts" {
   class Пользователь {
