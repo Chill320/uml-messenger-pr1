@@ -1,0 +1,47 @@
+' Общий стиль всех диаграмм репозитория.
+' Подключается в каждом файле: !include ../../_style.puml
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 14
+skinparam ArrowColor #37474F
+skinparam ArrowFontColor #37474F
+skinparam title {
+  FontSize 14
+  FontStyle bold
+}
+skinparam class {
+  BackgroundColor #F5F8FC
+  BorderColor #1E6FB8
+  HeaderBackgroundColor #F5F8FC
+}
+skinparam object {
+  BackgroundColor #F5F8FC
+  BorderColor #1E6FB8
+}
+skinparam usecase {
+  BackgroundColor #E8F1FA
+  BorderColor #5B9BD5
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #555555
+}
+skinparam rectangle {
+  BackgroundColor #FAFBFD
+  BorderColor #E89B2F
+  FontStyle bold
+}
+skinparam package {
+  BackgroundColor #FAFBFD
+  BorderColor #E89B2F
+}
+skinparam note {
+  BackgroundColor #FFF8DC
+  BorderColor #E8C766
+}
+skinparam sequence {
+  LifeLineBorderColor #9E9E9E
+  ParticipantBackgroundColor #F5F8FC
+  ParticipantBorderColor #1E6FB8
+}

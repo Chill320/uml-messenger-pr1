@@ -1,0 +1,23 @@
+@startuml
+!include ../../_style.puml
+ 
+actor "Отправитель" as a
+participant "Сервер" as srv
+participant "Push-сервис" as push
+actor "Получатель" as b
+ 
+a -> srv : send(чат c-17, «Привет»)
+srv --> a : ack(№482, «отправлено»)
+note right of srv
+  доставка Борису: «в очереди»,
+  потому что получатель не в сети
+end note
+srv -> push : notify(pushТокен)
+b -> srv : connect()
+srv -> b : message(№482)
+b --> srv : ack(№482)
+note right of srv
+  доставка Борису: «доставлено»;
+  отправитель получает отметку
+end note
+@enduml
