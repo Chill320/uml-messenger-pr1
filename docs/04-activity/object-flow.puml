@@ -1,0 +1,39 @@
+@startuml
+!include ../../_style.puml
+!pragma layout smetana
+title Поток объекта «Доставка»
+skinparam rectangleBackgroundColor #F5F8FC
+skinparam rectangle {
+  BackgroundColor<<действие>> #FFFFFF
+  BorderColor<<действие>> #567998
+}
+circle " " as Start #37474F
+circle "●" as Finish #FFFFFF
+rectangle "Сохранить сообщение и создать доставку" as Save <<действие>>
+rectangle "Передать по подключению" as Send <<действие>>
+rectangle "Зафиксировать подтверждение" as Ack <<действие>>
+rectangle "Зафиксировать чтение" as Read <<действие>>
+rectangle "Снять с очереди" as Drop <<действие>>
+rectangle "Доставка\n[Ожидает соединения]" as Pending
+rectangle "Доставка\n[Ожидает подтверждения]" as Sent
+rectangle "Доставка\n[Доставлено]" as Delivered
+rectangle "Доставка\n[Прочитано]" as Seen
+rectangle "Доставка\n[Истекло]" as Expired
+rectangle "Доставка\n[Отменена]" as Cancelled
+Start --> Save
+Save --> Pending
+Pending --> Send : устройство в сети
+Send --> Sent
+Sent --> Pending : потеря соединения
+Sent --> Ack : получен ACK
+Ack --> Delivered
+Delivered --> Read
+Read --> Seen
+Seen --> Finish
+Pending --> Drop : таймаут или выход
+Sent --> Drop : таймаут или выход
+Drop --> Expired : срок истёк
+Drop --> Cancelled : участие завершилось
+Expired --> Finish
+Cancelled --> Finish
+@enduml
